@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,700;0,6..96,900;1,6..96,400&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --brand: #821131; /* Burgundy Nona */
+    --paper: #f2f2f2; /* Abu muda modern */
+    --black: #050505;
+    --white: #ffffff;
+    
+    --font-disp: 'Bodoni Moda', serif;
+    --font-sans: 'Inter', sans-serif;
+  }
+
+  body {
+    margin: 0; padding: 0;
+    background-color: #ddd;
+    font-family: var(--font-sans);
+    color: var(--black);
+    line-height: 1.4;
+  }
+
+  .container {
+    max-width: 420px; margin: 0 auto;
+    background: var(--paper);
+    min-height: 100vh;
+    box-shadow: 0 0 50px rgba(0,0,0,0.15);
+    position: relative;
+    overflow-x: hidden;
+    padding-bottom: 60px;
+  }
+
+  /* --- HEADER --- */
+  .hero-spread {
+    position: relative; height: 400px; background: #000;
+    overflow: hidden; margin-bottom: 30px;
+  }
+  .hero-img {
+    width: 100%; height: 100%; object-fit: cover;
+    opacity: 0.7; filter: grayscale(100%);
+  }
+  .bg-watermark {
+    position: absolute; top: -20px; left: -10px;
+    font-family: var(--font-disp); font-size: 180px; font-weight: 900;
+    color: rgba(255,255,255,0.1); line-height: 0.8; z-index: 1; pointer-events: none;
+  }
+  .title-group {
+    position: absolute; bottom: 30px; left: 20px; right: 20px; z-index: 2;
+  }
+  .tag-coming {
+    background: var(--brand); color: #fff; padding: 4px 10px; font-size: 9px;
+    font-weight: 700; text-transform: uppercase; display: inline-block; margin-bottom: 10px;
+  }
+  .main-title {
+    font-family: var(--font-disp); font-size: 38px; color: #fff;
+    line-height: 0.9; margin: 0; text-transform: uppercase;
+    text-shadow: 0 5px 20px rgba(0,0,0,0.5);
+  }
+  .sub-title {
+    font-family: var(--font-sans); font-size: 11px; color: #ccc;
+    margin-top: 8px; font-weight: 300; letter-spacing: 1px;
+    border-left: 2px solid var(--brand); padding-left: 10px;
+  }
+
+  /* --- CONTENT --- */
+  .editorial-content { padding: 0 25px; margin-bottom: 40px; }
+  .drop-cap {
+    float: left; font-family: var(--font-disp); font-size: 50px;
+    line-height: 40px; margin-right: 8px; margin-top: 5px;
+    color: var(--brand); font-weight: 700;
+  }
+  .intro-text {
+    font-size: 12px; font-weight: 600; margin-bottom: 20px;
+    color: var(--black); text-align: justify;
+  }
+  .column-text {
+    column-count: 2; column-gap: 15px; font-size: 9px;
+    color: #444; text-align: justify; line-height: 1.5;
+  }
+  .quote-break {
+    background: var(--brand); color: #fff; padding: 10px; margin: 15px 0;
+    font-family: var(--font-disp); font-size: 13px; font-style: italic;
+    text-align: center; break-inside: avoid;
+  }
+
+  /* --- VISUAL COLLAGE --- */
+  .collage-section {
+    position: relative; height: 350px; margin: 30px 0;
+    background: #e5e5e5; border-top: 1px solid #999; border-bottom: 1px solid #999;
+  }
+  .collage-label {
+    position: absolute; top: 10px; left: 20px; font-size: 8px;
+    text-transform: uppercase; letter-spacing: 2px; z-index: 5;
+  }
+  .img-stack-1 {
+    position: absolute; top: 30px; left: 20px; width: 180px; height: 220px;
+    border: 5px solid #fff; box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    transform: rotate(-5deg); z-index: 1;
+  }
+  .img-stack-2 {
+    position: absolute; bottom: 30px; right: 20px; width: 160px; height: 200px;
+    border: 5px solid #fff; box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    transform: rotate(3deg); z-index: 2;
+  }
+  .img-stack-3 {
+    position: absolute; top: 40%; left: 50%; transform: translate(-50%, -50%);
+    width: 100px; height: 100px; border: 2px solid var(--brand); z-index: 3;
+  }
+  .img-stack-1 img, .img-stack-2 img, .img-stack-3 img {
+    width: 100%; height: 100%; object-fit: cover; filter: sepia(30%);
+  }
+
+  /* --- SYLLABUS --- */
+  .syllabus-list { padding: 0 25px; }
+  .list-head {
+    font-family: var(--font-disp); font-size: 24px; margin-bottom: 20px;
+    border-bottom: 2px solid var(--black); display: inline-block;
+  }
+  .syl-item {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 12px 0; border-bottom: 1px solid #ccc;
+  }
+  .syl-name { font-size: 11px; font-weight: 700; text-transform: uppercase; }
+  .syl-tag { font-size: 8px; background: #ddd; padding: 2px 6px; border-radius: 2px; }
+
+  /* --- FOOTER --- */
+  .footer-black {
+    background: var(--black); color: #fff; padding: 30px 25px;
+    margin-top: 40px; text-align: center;
+  }
+  .wait-text { font-family: var(--font-disp); font-size: 16px; margin-bottom: 5px; }
+  .wait-sub { font-size: 9px; color: #888; margin-bottom: 20px; }
+  .btn-notify {
+    border: 1px solid #fff; color: #fff; text-decoration: none;
+    padding: 10px 30px; font-size: 10px; text-transform: uppercase;
+    letter-spacing: 2px; transition: 0.3s;
+  }
+  .btn-notify:hover { background: var(--brand); border-color: var(--brand); }
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="hero-spread">
+    <div class="bg-watermark">02</div>
+    <img src="https://image2url.com/r2/default/images/1769836609392-f394856e-bacd-4f01-ba66-eea7969d2019.png" class="hero-img" alt="Professional Speaker">
+    
+    <div class="title-group">
+      <span class="tag-coming">Coming Soon</span>
+      <h1 class="main-title">Professional<br>Mastery</h1>
+      <div class="sub-title">Public Speaking Level 2</div>
+    </div>
+  </div>
+
+  <div class="editorial-content">
+    <p class="intro-text">
+      <span class="drop-cap">O</span>ke, Nona udah berani ngomong (Level 1). <em>Good job!</em> Tapi... jujur deh, berani aja cukup gak buat naik gaji atau dapet deal proyek besar? <strong>Enggak dong.</strong>
+    </p>
+
+    <div class="column-text">
+      <p>
+        Kalau di Level 1 kita belajar biar gak gemeteran, di Level 2 ini kita belajar "Sihir". Gimana caranya sekali Nona ngomong, orang langsung nengok dan dengerin sampai abis.
+      </p>
+      <p>
+        Kita bakal bedah psikologi audiens. Gimana caranya bikin slide presentasi yang gak bikin bos nguap? Gimana caranya jawab pertanyaan 'jebakan' dari klien yang rewel?
+      </p>
+      
+      <div class="quote-break">
+        "Ngomong Berisi, Rezeki Ngantri."
+      </div>
+
+      <p>
+        Kita juga bakal mainin bahasa tubuh mikro. Lirikan mata, gerakan tangan, sampe cara berdiri yang bikin aura Nona kelihatan "Mahal" dan berwibawa.
+      </p>
+      <p>
+        Jadi kalau Nona ngerasa Level 1 udah 'khatam', siap-siap ya. Materi ini lagi aku godok biar daging semua, gak ada tulang. Khusus buat Nona yang mau karirnya melesat.
+      </p>
+      <p>
+        Tunggu tanggal mainnya, jangan sampe kelewatan pas pintu kelasnya dibuka!
+      </p>
+    </div>
+  </div>
+
+  <div class="collage-section">
+    <div class="collage-label">Moodboard: The Boss Lady</div>
+    
+    <div class="img-stack-1">
+      <img src="https://image2url.com/r2/default/images/1769836155429-e7a8f8bc-397c-48e9-b651-7465984dc05a.jpeg" alt="Mood 1">
+    </div>
+    <div class="img-stack-2">
+      <img src="https://image2url.com/r2/default/images/1769836213799-218d6352-b743-4b68-80f5-49aa85e58b9f.jpeg" alt="Mood 2">
+    </div>
+    <div class="img-stack-3">
+      <img src="https://image2url.com/r2/default/images/1769836261498-b7b023e4-5e18-4635-908f-9761fe9ffea0.jpeg" alt="Detail">
+    </div>
+  </div>
+
+  <div class="syllabus-list">
+    <h2 class="list-head">The 'Daging' Module</h2>
+    
+    <div class="syl-item">
+      <span class="syl-name">01. Storytelling Anti-Bosen</span>
+      <span class="syl-tag">On Process</span>
+    </div>
+    <div class="syl-item">
+      <span class="syl-name">02. Slide Presentasi 'Mahal'</span>
+      <span class="syl-tag">Drafting</span>
+    </div>
+    <div class="syl-item">
+      <span class="syl-name">03. Jawab Pertanyaan 'Jebakan'</span>
+      <span class="syl-tag">Cooking</span>
+    </div>
+    <div class="syl-item">
+      <span class="syl-name">04. Gesture Berwibawa</span>
+      <span class="syl-tag">Planning</span>
+    </div>
+  </div>
+
+  <div class="footer-black">
+    <div class="wait-text">Waitlist: The Executive</div>
+    <div class="wait-sub">Mau dikabarin duluan pas rilis? Klik bawah ini.</div>
+    <a href="#" class="btn-notify">Kabarin Aku Dong!</a>
+    
+    <div style="margin-top:30px; font-size:8px; color:#555;">
+      Nona Riza Academy • Level 02 Project
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
